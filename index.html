@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-G9nYjeTH0YrNgJcezEauczk9c8Q+USS7pDcJpJ8oWm4=' 'sha256-QVGl85GywikSVnxXJvai6vTAz48ElCwAsjFi3LV/BM4=' 'sha256-QDyPjrjlqnbtWrskJU+nWCHF/pzDa2BC4QLr9dqdBg0=' https://www.gstatic.com https://apis.google.com https://www.google.com https://*.firebaseapp.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https: https://*.giphy.com https://*.klipy.com https://*.klipy.co https://media.tenor.com; connect-src 'self' data: blob: https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://*.workers.dev https://cloudflare-dns.com; frame-src 'self' https://www.youtube-nocookie.com https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-G9nYjeTH0YrNgJcezEauczk9c8Q+USS7pDcJpJ8oWm4=' 'sha256-QVGl85GywikSVnxXJvai6vTAz48ElCwAsjFi3LV/BM4=' 'sha256-tjILX+LxGgA5+PxpNCxyZeW9CwmRgcRIrBKpMoSmYxw=' https://www.gstatic.com https://apis.google.com https://www.google.com https://*.firebaseapp.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https: https://*.giphy.com https://*.klipy.com https://*.klipy.co https://media.tenor.com; connect-src 'self' data: blob: https://*.googleapis.com wss://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://*.workers.dev https://cloudflare-dns.com; frame-src 'self' https://www.youtube-nocookie.com https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -444,7 +444,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .trc{background:var(--hov);border-radius:14px;padding:10px;margin:8px 0}.trc>b{display:block;margin-bottom:6px}.trs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.trs>div{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.trs small{width:100%;color:var(--mute);font-size:11.5px}
 .tch .dart{width:34px;height:34px;font-size:10px}.tch .dart.k .coin{font-size:14px}.tch.tk{display:flex;align-items:center;font-weight:800;font-size:13px;padding:0 4px}.trc .dbtn{justify-content:flex-start;align-items:center}.trc .btn{min-width:0;padding:0 14px;height:38px}
 .trk{display:flex;align-items:center;gap:8px;margin:-2px 0 10px}.trk .fld{width:110px;margin:0}.trk small{color:var(--mute)}
-#aTabs button{font-size:12.5px;padding:0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aTabs{display:flex!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}#aTabs::-webkit-scrollbar{display:none}
+#aTabs button{flex:0 0 auto;font-size:13.5px;padding:0 14px;white-space:nowrap;scroll-snap-align:start}
 .adtot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}.adtot .btn{grid-column:span 2}
 .adu{background:var(--side);border-radius:16px;padding:12px}.adh{display:flex;gap:10px;align-items:center;margin-bottom:8px}.adh small{display:block;color:var(--mute)}
 .adg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:6px}.adg div{background:var(--hov);border-radius:12px;padding:8px 4px;text-align:center}.adg b{display:flex;justify-content:center;align-items:center;font-size:16px}.adg small{color:var(--mute);font-size:11px}
@@ -2291,7 +2292,7 @@ function renderAdmin(){
   const nb=ppl.filter(banned).length,sig=sigList(),ns=sig.filter(x=>!S.handled[x.id]).length;
   const okT={sus:canA('reports'),ppl:true,grp:canA('groups'),chk:canA('reports'),drop:canA('drop'),pay:canA('pay')&&!!window.LEO_SITE,pfx:canA('prefix')&&!!window.LEO_SITE};if(!okT[S.aTab])S.aTab='ppl';
   $('#aStats').innerHTML=[[ppl.length,'людей'],[on,'в сети'],[nb,'в бане'],[canA('reports')?ns:'—','новых сигналов']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
-  document.querySelectorAll('#aTabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===S.aTab);b.hidden=!okT[b.dataset.t]});
+  document.querySelectorAll('#aTabs button').forEach(b=>{b.classList.toggle('on',b.dataset.t===S.aTab);b.hidden=!okT[b.dataset.t];if(b.dataset.t===S.aTab&&!b.hidden)try{const r=b.parentNode;if(b.offsetLeft<r.scrollLeft||b.offsetLeft+b.offsetWidth>r.scrollLeft+r.clientWidth)r.scrollLeft=b.offsetLeft-12}catch(e){}});
   $('#aTabs').style.gridTemplateColumns=`repeat(${Object.values(okT).filter(Boolean).length},minmax(0,1fr))`;
   const noEd=!S.isOwner&&!S.canEdit?`<div class="warn glass" style="margin-bottom:10px">${IWARN}<span><b>Ваши действия не сохранятся.</b> Чтобы права админа работали, владелец должен выдать вам доступ «Редактор» в меню «Поделиться».</span></div>`:'';
   const q=$('#aq').value.trim().toLowerCase();let h;
@@ -3184,7 +3185,9 @@ async function openCase(cs,useKey){const d=W.d;if(!d||W.spin)return;const coins=
   const prize=pickItem(cs),isK=prize.startsWith('k:'),inv={...(d.inv||{})},dup=!isK&&!!inv[prize];
   const gain=isK?Number(prize.slice(2)):dup?cs.dup:0,n=(Number(d.n)||0)+1;if(!isK&&!dup)inv[prize]=true;
   const nd={...d,coins:coins-price+gain,n,inv,last:key?{c:cs.id,p:prize,n,key}:{c:cs.id,p:prize,n}};
-  const patch={coins:nd.coins,n,last:nd.last};if(!isK&&!dup)patch.inv={[prize]:true};if(key){const ks={...myKeys(d)};ks[key]=keyN(key,d)-1;nd.keys=ks;patch.keys=ks}
+  const patch={coins:nd.coins,n,last:{...nd.last}};
+  /* update() дописывает поля в last, а не заменяет его: старая отметка last.key от прошлого открытия ключом осталась бы и база отклонила бы открытие за койны */
+  if(!key&&walletCloud()&&d.last&&d.last.key!=null&&window.firebase&&firebase.firestore&&firebase.firestore.FieldValue)patch.last.key=firebase.firestore.FieldValue.delete();if(!isK&&!dup)patch.inv={[prize]:true};if(key){const ks={...myKeys(d)};ks[key]=keyN(key,d)-1;nd.keys=ks;patch.keys=ks}
   W.spin=true;spinShow(cs,prize);
   try{await walletWrite(nd,patch)}catch(e){W.spin=false;spinAbort();toast('Не получилось открыть кейс: '+(String(e&&(e.code||e.message)||e)).slice(0,80));return}
   W.pending={cs,prize,dup,gain}}
@@ -3414,7 +3417,7 @@ function renderDrop(){const el=$('#dropB');if(!el)return;if(isDevice()&&!schGame
 function funSub(s){FUN.sub=s;LS.set('funSub',s);if(FUN.game==='clicker'||s==='games'&&FUN.game==null)FUN.game=null;if(s!=='games')clkFlush();dropHTML='';renderDrop();const b=$('#dropB');if(b)b.scrollTop=0}
 
 /* ---------- Игры ---------- */
-const GAMES=[{id:'surf',icon:'🏄',name:'Лео сёрфит',sub:'Бег по рельсам'},{id:'coder',icon:'💻',name:'Кодер',sub:'Python и игры сообщества'},{id:'mods',icon:'🧩',name:'Моды',sub:'Для Лео страйка и Лео Крафта'},{id:'imp',icon:'🦁',name:'Лео предатель',sub:'Найди предателя'},{id:'race',icon:'🏎️',name:'Гонки',sub:'С ботами и по сети'},{id:'words',icon:'🔤',name:'Игра слов',sub:'+10 койнов за слово'},{id:'blocks',icon:'🧱',name:'Лео бьёт кубики',sub:'Ставь фигуры, очищай ряды'},{id:'fruits',icon:'🍉',name:'Лео любит фрукты',sub:'Режь фрукты, не трогай помидора'},{id:'jumper',icon:'🧗',name:'Лео прыгает',sub:'Прыжки между стенами'},{id:'snake',icon:'🐍',name:'Змейка',sub:'Классика'},{id:'chess',icon:'♟️',name:'Шахматы',sub:'С ботом и по сети'},{id:'chk',icon:'⚪',name:'Шашки',sub:'С ботом и по сети'},{id:'ttt',icon:'❌',name:'Крестики-нолики',sub:'С ботом и по сети'},{id:'hang',icon:'🪢',name:'Виселица',sub:'Загадай слово другу'},{id:'durak',icon:'🃏',name:'Дурак',sub:'Подкидной · с ботами и по сети'},{id:'mines',icon:'💣',name:'Сапёр',sub:'Классика · три сложности'},{id:'craft',icon:'⛏️',name:'Лео Крафт',sub:'Выживание и творчество · Ад и Край · по сети'},{id:'strike',icon:'🔫',name:'Лео Страйк',sub:'3D-шутер · с ботами, скоро по сети'},{id:'gj',icon:'🟨',name:'Geometry Jump',sub:'4 уровня · куб, корабль, шар, паук, волна'}];
+const GAMES=[{id:'surf',icon:'🏄',name:'Лео сёрфит',sub:'Бег по рельсам'},{id:'coder',icon:'💻',name:'Кодер',sub:'Python и игры сообщества'},{id:'mods',icon:'🧩',name:'Моды',sub:'Для Лео страйка и Лео Крафта'},{id:'imp',icon:'🦁',name:'Лео предатель',sub:'Найди предателя'},{id:'race',icon:'🏎️',name:'Гонки',sub:'С ботами и по сети'},{id:'words',icon:'🔤',name:'Игра слов',sub:'+10 койнов за слово'},{id:'blocks',icon:'🧱',name:'Лео бьёт кубики',sub:'Ставь фигуры, очищай ряды'},{id:'fruits',icon:'🍉',name:'Лео любит фрукты',sub:'Режь фрукты, не трогай бомбы'},{id:'jumper',icon:'🧗',name:'Лео прыгает',sub:'Прыжки между стенами'},{id:'snake',icon:'🐍',name:'Змейка',sub:'Классика'},{id:'chess',icon:'♟️',name:'Шахматы',sub:'С ботом и по сети'},{id:'chk',icon:'⚪',name:'Шашки',sub:'С ботом и по сети'},{id:'ttt',icon:'❌',name:'Крестики-нолики',sub:'С ботом и по сети'},{id:'hang',icon:'🪢',name:'Виселица',sub:'Загадай слово другу'},{id:'durak',icon:'🃏',name:'Дурак',sub:'Подкидной · с ботами и по сети'},{id:'mines',icon:'💣',name:'Сапёр',sub:'Классика · три сложности'},{id:'craft',icon:'⛏️',name:'Лео Крафт',sub:'Выживание и творчество · Ад и Край · по сети'},{id:'strike',icon:'🔫',name:'Лео Страйк',sub:'3D-шутер · с ботами, скоро по сети'},{id:'gj',icon:'🟨',name:'Geometry Jump',sub:'4 уровня · куб, корабль, шар, паук, волна'}];
 function renderGames(el){if(FUN.game==='clicker')FUN.game=null;if(FUN.game==='mods'){FUN.game='coder';CODER.tab='md';CODER.view=null;mdInit().sub='cat'}if(FUN.game!=='coder'&&CODER.run)coderStop();if(FUN.game==='coder')return renderCoder(el);if(MPG[FUN.game]){const h=mpListHTML(FUN.game);if(h!==dropHTML)el.innerHTML=dropHTML=h;if(!NET.id&&!NET.listed&&netOn()){NET.listed=1;setTimeout(()=>{NET.listed=0},15000);netListOpen()}return}if(MGAMES[FUN.game]){const h=mgListHTML(FUN.game);if(h!==dropHTML)el.innerHTML=dropHTML=h;return}if(DUOG[FUN.game])return renderDuo(el);if(FUN.game==='words'){const h=wgHTML();if(h!==dropHTML)el.innerHTML=dropHTML=h;return}if(FUN.game==='mines')return renderMines(el);if(FUN.game==='durak')return renderDurak(el);if(FUN.game==='strike'){const h=shLobbyHTML();if(h!==dropHTML)el.innerHTML=dropHTML=h;return}if(FUN.game==='gj'){const h=gjLevelsHTML();if(h!==dropHTML)el.innerHTML=dropHTML=h;return}if(FUN.game==='craft'){const h=lcHTML();if(h!==dropHTML)el.innerHTML=dropHTML=h;return}
   const fav=gameFav(),card=g=>`<button type="button" class="gcard" data-game="${g.id}"><span class="gci">${g.icon}</span><span><b>${esc(g.name)}</b><small>${esc(g.sub)}</small></span><span class="gfav${fav.includes(g.id)?' on':''}" data-gfav="${g.id}" role="button" aria-label="В избранное">${fav.includes(g.id)?'★':'☆'}</span><i>›</i></button>`,fl=GAMES.filter(g=>fav.includes(g.id));
   const h=`${gaBadge()}${fl.length?`<p class="glh">⭐ Избранные</p><div class="glist">${fl.map(card).join('')}</div><p class="glh">Все игры</p>`:''}<div class="glist">${GAMES.filter(g=>!fav.includes(g.id)).map(card).join('')}</div>
@@ -3579,7 +3582,7 @@ function hb(s){const z=s.m==='wave'?WS:HB,o=(S-z)/2;return [s.x+o,s.y+o,z]}
 /* хитбокс для шипов и опасностей — внешний квадрат (у волны — маленький) */
 function hzb(s){const z=s.m==='wave'?WS:S,o=(S-z)/2;return [s.x+o,s.y+o,z]}
 const ov=(ax,ay,aw,ah,bx,by,bw,bh)=>ax<bx+bw&&ax+aw>bx&&ay<by+bh&&ay+ah>by;
-/* шип: rot 0 — вверх, 90 — вправо, 180 — вниз, 270 — влево (настенные). Хитбокс — узкая полоска у основания + кончик */
+/* шип: rot 0 — вверх, 90 — вправо, 180 — вниз, 270 — влево (настенные). Хитбокс — узкая полоска у основания + острие */
 function spikeHit(s,b,bx,by){const [hx,hy,hz]=hzb(s),r=((Number(b.rot)||(b.d===-1?180:0))%360+360)%360,k=Number(b.sc)||1;let x0,y0,w,h;
   // как в GD: у шипа узкий хитбокс 0.2 × 0.42 у основания
   if(r===90){x0=bx;y0=by+.5-.1*k;w=.42*k;h=.2*k}else if(r===270){x0=bx+1-.42*k;y0=by+.5-.1*k;w=.42*k;h=.2*k}
@@ -4045,7 +4048,7 @@ function kill(G,k,v,head,W){if(G.onKill)try{G.onKill(k,v,head)}catch(e){}v.alive
 function endGame(G){if(G.over)return;G.over=true;if(G.mode==='bomb'){G.winner=G.rw.r===G.rw.b?'draw':(G.rw.r>G.rw.b?'r':'b');return}
   if(G.mode==='tdm')G.winner=G.score.r===G.score.b?'draw':(G.score.r>G.score.b?'r':'b');
   else{const s=[...G.players].sort((a,b)=>b.kills-a.kills||a.deaths-b.deaths);G.winner=s[0].kills===(s[1]&&s[1].kills)&&s[0].deaths===s[1].deaths?'draw':s[0].id}}
-/* ---------- режим «Закладка помидора» ---------- */
+/* ---------- режим «Закладка бомбы» ---------- */
 const BOMB={freeze:4,buy:15,round:110,timer:40,plant:3,defuse:5,post:5};
 function startRound(G){G.alert=null;G.alertT=0;G.round++;G.phase='buy';G.pt=BOMB.buy;G.rt=BOMB.round;G.msg=null;G.tSite=Math.random()<.5?0:1;
   const T=[],C=[];for(const p of G.players){if(p.gone)continue;(p.team==='r'?T:C).push(p)}
@@ -4063,17 +4066,17 @@ function stepBomb(G,dt){if(G.round===0)startRound(G);G.pt-=dt;const B=G.bomb;
   for(const p of G.players){if(!p.alive||p.gone)continue;stepPlayer(G,p,dt,frozen)}
   if(G.phase!=='live')return;
   const alive=t=>G.players.filter(p=>p.alive&&!p.gone&&p.team===t);
-  // помидор
+  // бомба
   if(B.st==='carried'){const c=G.players.find(p=>p.id===B.by);if(!c||!c.alive||c.gone){B.st='dropped';if(c){B.x=c.x;B.y=c.y;B.z=c.z}B.by=null}else{B.x=c.x;B.y=c.y;B.z=c.z;
-      const si=MAP.sites.findIndex(s=>Math.hypot(c.x-s.x,c.z-s.z)<s.r);if(si>=0&&c.inp.use&&!c.moving&&c.ground){B.pp+=dt;c.useT=.2;if(B.pp>=BOMB.plant){B.st='planted';B.site=si;B.t=BOMB.timer;B.x=c.x;B.y=c.y;B.z=c.z;B.by=null;c.money=Math.min(16000,c.money+300);G.sfx.push({k:'plant',x:c.x,y:c.y,z:c.z});G.feed.unshift({k:c.name,v:'заложил помидор на '+MAP.sites[si].n,t:G.t,kc:c.col,vc:[1,.85,.3],info:1})}}else B.pp=0}}
+      const si=MAP.sites.findIndex(s=>Math.hypot(c.x-s.x,c.z-s.z)<s.r);if(si>=0&&c.inp.use&&!c.moving&&c.ground){B.pp+=dt;c.useT=.2;if(B.pp>=BOMB.plant){B.st='planted';B.site=si;B.t=BOMB.timer;B.x=c.x;B.y=c.y;B.z=c.z;B.by=null;c.money=Math.min(16000,c.money+300);G.sfx.push({k:'plant',x:c.x,y:c.y,z:c.z});G.feed.unshift({k:c.name,v:'заложил бомбу на '+MAP.sites[si].n,t:G.t,kc:c.col,vc:[1,.85,.3],info:1})}}else B.pp=0}}
   else if(B.st==='dropped'){for(const p of alive('r'))if(Math.hypot(p.x-B.x,p.z-B.z)<1.3&&Math.abs(p.y-B.y)<1.5){B.st='carried';B.by=p.id;B.pp=0;break}}
   else if(B.st==='planted'){B.t-=dt;B.beep-=dt;if(B.beep<=0){B.beep=Math.max(.12,B.t/BOMB.timer*1.1);G.sfx.push({k:'beep',x:B.x,y:B.y,z:B.z})}
-    const d=G.players.find(p=>p.id===B.dby);if(d&&d.alive&&d.inp.use&&!d.moving&&Math.hypot(d.x-B.x,d.z-B.z)<1.8){B.dp+=dt;d.useT=.2;if(B.dp>=BOMB.defuse){B.st='defused';G.sfx.push({k:'defuse',x:B.x,y:B.y,z:B.z});G.feed.unshift({k:d.name,v:'обезвредил помидор',t:G.t,kc:d.col,vc:[.4,.8,1],info:1});endRound(G,'b','Помидор обезврежена');return}}
+    const d=G.players.find(p=>p.id===B.dby);if(d&&d.alive&&d.inp.use&&!d.moving&&Math.hypot(d.x-B.x,d.z-B.z)<1.8){B.dp+=dt;d.useT=.2;if(B.dp>=BOMB.defuse){B.st='defused';G.sfx.push({k:'defuse',x:B.x,y:B.y,z:B.z});G.feed.unshift({k:d.name,v:'обезвредил бомбу',t:G.t,kc:d.col,vc:[.4,.8,1],info:1});endRound(G,'b','Бомба обезврежена');return}}
     else{B.dp=0;B.dby=null;for(const p of alive('b'))if(p.inp.use&&!p.moving&&Math.hypot(p.x-B.x,p.z-B.z)<1.8){B.dby=p.id;break}}
-    if(B.t<=0){B.st='exploded';G.sfx.push({k:'boom',x:B.x,y:B.y,z:B.z});for(const p of G.players){if(!p.alive)continue;const dd=Math.hypot(p.x-B.x,p.z-B.z,p.y-B.y);if(dd<16){p.hp-=Math.max(0,250*(1-dd/16));p.flash=.3;if(p.hp<=0)kill(G,null,p,false,null)}}endRound(G,'r','Помидор взорвалась');return}}
+    if(B.t<=0){B.st='exploded';G.sfx.push({k:'boom',x:B.x,y:B.y,z:B.z});for(const p of G.players){if(!p.alive)continue;const dd=Math.hypot(p.x-B.x,p.z-B.z,p.y-B.y);if(dd<16){p.hp-=Math.max(0,250*(1-dd/16));p.flash=.3;if(p.hp<=0)kill(G,null,p,false,null)}}endRound(G,'r','Бомба взорвалась');return}}
   if(B.st!=='planted'){G.rt-=dt;if(G.rt<=0){endRound(G,'b','Время вышло');return}}
   if(!alive('b').length){endRound(G,'r','Спецназ уничтожен');return}
-  if(!alive('r').length&&B.st!=='planted'){endRound(G,'b','Т уничтожены');return}}
+  if(!alive('r').length&&B.st!=='planted'){endRound(G,'b','Террористы уничтожены');return}}
 /* ---------- боты ---------- */
 const angDiff=(a,b)=>{let d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d};
 function los(a,b){const o=[a.x,a.y+EYE,a.z],tx=b.x,ty=b.y+1.2,tz=b.z,d=[tx-o[0],ty-o[1],tz-o[2]],L=Math.hypot(...d);return rayMap(o,d.map(v=>v/L),L)>=L-0.05}
@@ -4090,9 +4093,9 @@ function botThink(G,p,dt){const A=p.ai,i=p.inp;i.fire=false;i.jump=false;i.use=f
   const tg=A.tg&&A.tg.alive?A.tg:null,B=G.bomb;
   // услышал выстрел и никого не видит — разворачивается на звук (быстрее на высокой сложности)
   if(!tg&&A.hd&&(G.t||0)-A.hd.t<2.5){const ty=angDiff(Math.atan2(A.hd.x-p.x,-(A.hd.z-p.z)),p.yaw),ts=(1.6+A.skill*3.4)*dt;p.yaw+=Math.max(-ts,Math.min(ts,ty));if(Math.abs(ty)>.25){i.mx=0;i.mz=0;return}if(!A.goal2){A.path=null;A.goal2=1}}else if(A.hd&&(G.t||0)-A.hd.t>=2.5){A.hd=null;A.goal2=0}
-  // спецназ зовёт своих на точку, где заметил Т
+  // спецназ зовёт своих на точку, где заметил террористов
   if(G.mode==='bomb'&&G.phase==='live'&&p.team==='b'&&tg&&B&&B.st!=='planted'){const si=MAP.sites.findIndex(s=>Math.hypot(tg.x-s.x,tg.z-s.z)<s.r+14);if(si>=0&&(G.alert!==si||G.alertT<G.t)){G.alert=si;G.alertT=G.t+20;for(const q of G.players)if(q.ai&&q.team==='b'&&q!==p&&!q.ai.tg){q.ai.path=null}}}
-  // задачи режима помидора важнее погони: закладка и разминирование, если рядом никого
+  // задачи режима бомбы важнее погони: закладка и разминирование, если рядом никого
   let task=null;if(G.mode==='bomb'&&G.phase==='live'){if(p.team==='r'&&B.st==='carried'&&B.by===p.id){const si=MAP.sites.findIndex(s=>Math.hypot(p.x-s.x,p.z-s.z)<s.r-1);if(si>=0&&(!tg||Math.hypot(tg.x-p.x,tg.z-p.z)>25))task='plant'}
     if(p.team==='b'&&B.st==='planted'&&Math.hypot(p.x-B.x,p.z-B.z)<1.5&&(!tg||B.t<7))task='defuse'}
   if(task){i.mx=0;i.mz=0;i.use=true;if(tg){const dx=tg.x-p.x,dz=tg.z-p.z;p.yaw+=angDiff(Math.atan2(dx,-dz),p.yaw)*.1}return}
@@ -4126,7 +4129,7 @@ function step(G,dt){if(G.over)return;G.t+=dt;
 return {los,enemyOf,TICK,EYE,PH,get MAP(){return MAP||(MAP=makeMap('arena'))},TEAM_COL,BOMB,newGame,addPlayer,spawn,step,fwd,buy,bestW,setMap,setTeam,startRound,canBuy,navPath,makeMap}})();
 
 var MAP_NAMES={arena:'Арена',gates:'Песчаные ворота',oasis:'Оазис',fort:'Каменный форт',docks:'Порт',villa:'Вилла'};
-var TEAM_NAME={r:'Т',b:'Спецназ'},TEAM_SHORT={r:'Т',b:'КТ'};
+var TEAM_NAME={r:'Террористы',b:'Спецназ'},TEAM_SHORT={r:'Т',b:'КТ'};
 var WPN={glock:{n:'Glock-18',slot:1,dmg:16,hd:44,rate:.2,mag:20,rl:1.5,sp:.016,price:0,len:.17,k:'pistol',fo:[8,30,.45]},
  usp:{n:'USP-S',slot:1,dmg:22,hd:66,rate:.24,mag:12,rl:1.6,sp:.009,price:200,len:.24,k:'pistol',fo:[10,32,.5]},
  deagle:{n:'Desert Eagle',slot:1,dmg:50,hd:115,rate:.55,mag:7,rl:1.9,sp:.02,price:700,len:.22,k:'pistol',fo:[12,40,.55]},
@@ -4141,7 +4144,7 @@ var WORDER=['akr','m4','awm','xm','nova','glock','usp','deagle','zeus','knife'];
 
 
 /* ---------- WebGL ---------- */
-const LSR=(()=>{let gl,prog,loc,mapVbo,mapN,cubeBuf,lineBuf,cv,mapFor=null;
+const LSR=(()=>{let gl,prog,loc,mapBuf,mapN,cubeBuf,lineBuf,cv,mapFor=null;
 function mapVerts(){const v=[];const S=LS3.MAP.size;for(let i=-S;i<S;i+=2)for(let j=-S;j<S;j+=2){const a=((i+j)/2)&1;boxVerts(v,i+1,-0.05,j+1,2,0.1,2,a?[.42,.46,.52]:[.47,.51,.57],false)}
   for(const b of LS3.MAP.boxes)boxVerts(v,(b.x0+b.x1)/2,(b.y0+b.y1)/2,(b.z0+b.z1)/2,b.x1-b.x0,b.y1-b.y0,b.z1-b.z0,b.col,true);for(const st of LS3.MAP.sites||[])boxVerts(v,st.x,.006,st.z,st.r*2,.012,st.r*2,st.n==='A'?[.85,.55,.3]:[.6,.45,.85],false);return v}
 function gunParts(kind,len,kt){// [x,y,z,sx,sy,sz,цветовой слот 0/1/2] в локальных координатах ствол вдоль -z
@@ -4174,14 +4177,14 @@ function init(canvas){cv=canvas;mapFor=null;gl=canvas.getContext('webgl',{antial
   loc={};for(const a of ['aP','aN','aC'])loc[a]=gl.getAttribLocation(prog,a);for(const u of ['uVP','uM','uT','uEye','uFog'])loc[u]=gl.getUniformLocation(prog,u);
   const v=[];const S=LS3.MAP.size;for(let i=-S;i<S;i+=2)for(let j=-S;j<S;j+=2){const a=((i+j)/2)&1;boxVerts(v,i+1,-0.05,j+1,2,0.1,2,a?[.42,.46,.52]:[.47,.51,.57],false)}
   for(const b of LS3.MAP.boxes)boxVerts(v,(b.x0+b.x1)/2,(b.y0+b.y1)/2,(b.z0+b.z1)/2,b.x1-b.x0,b.y1-b.y0,b.z1-b.z0,b.col,true);for(const st of LS3.MAP.sites||[])boxVerts(v,st.x,.006,st.z,st.r*2,.012,st.r*2,st.n==='A'?[.85,.55,.3]:[.6,.45,.85],false);
-  mapN=v.length/9;mapVbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mapVbo);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);mapFor=LS3.MAP;
+  mapN=v.length/9;mapBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mapBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);mapFor=LS3.MAP;
   const c=[];boxVerts(c,0,0,0,1,1,1,[1,1,1],false);cubeBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cubeBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(c),gl.STATIC_DRAW);
   lineBuf=gl.createBuffer();gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);return true}
 function bind(buf){gl.bindBuffer(gl.ARRAY_BUFFER,buf);for(const [a,o] of [['aP',0],['aN',12],['aC',24]]){gl.enableVertexAttribArray(loc[a]);gl.vertexAttribPointer(loc[a],3,gl.FLOAT,false,36,o)}}
 function cube(m,t){gl.uniformMatrix4fv(loc.uM,false,m);gl.uniform3fv(loc.uT,t);gl.drawArrays(gl.TRIANGLES,0,36)}
-function draw(G,me,cam){const W=cv.width,H=cv.height;gl.viewport(0,0,W,H);if(mapFor!==LS3.MAP){const v=mapVerts();mapN=v.length/9;gl.bindBuffer(gl.ARRAY_BUFFER,mapVbo);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);mapFor=LS3.MAP}const fog=LS3.MAP.sky||[.62,.72,.84];gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+function draw(G,me,cam){const W=cv.width,H=cv.height;gl.viewport(0,0,W,H);if(mapFor!==LS3.MAP){const v=mapVerts();mapN=v.length/9;gl.bindBuffer(gl.ARRAY_BUFFER,mapBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);mapFor=LS3.MAP}const fog=LS3.MAP.sky||[.62,.72,.84];gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const P=M.persp(cam.fov||1.2,W/H,0.05,240),V=M.view(cam.eye,cam.yaw,cam.pitch),VP=M.mul(P,V);gl.uniformMatrix4fv(loc.uVP,false,VP);gl.uniform3fv(loc.uEye,cam.eye);gl.uniform3fv(loc.uFog,fog);
-  bind(mapVbo);gl.uniformMatrix4fv(loc.uM,false,M.id);gl.uniform3fv(loc.uT,[1,1,1]);gl.drawArrays(gl.TRIANGLES,0,mapN);
+  bind(mapBuf);gl.uniformMatrix4fv(loc.uM,false,M.id);gl.uniform3fv(loc.uT,[1,1,1]);gl.drawArrays(gl.TRIANGLES,0,mapN);
   bind(cubeBuf);for(const p of G.players){if(!p.alive||p===me&&!cam.free)continue;const c=p.col,hit=p.flash>0?[1.6,1.6,1.6]:[1,1,1];
     const sk=p.skin===99&&p.cs?p.cs:(SKINS[p.skin|0]||SKINS[0]),cs=co=>co.map((v,i)=>v*hit[i]),rx=Math.cos(p.yaw),rz=Math.sin(p.yaw),fw=LS3.fwd(p.yaw,0);
     const part=(lx,ly,lz,sx,sy,sz,col)=>cube(M.trs(p.x+rx*lx+fw[0]*lz,p.y+ly,p.z+rz*lx+fw[2]*lz,p.yaw,sx,sy,sz),cs(col));
@@ -4210,13 +4213,13 @@ function shLobbyHTML(){const o=SHS.opt;if(NET.id&&(NET.game==='gj'||NET.game==='
   return `<button type="button" class="gback" data-game="">‹ Все игры</button><div class="gjhead"><b>Лео Страйк</b><small>3D-шутер. ${touchUI()?'Левый джойстик — бег, правая половина экрана — обзор, кнопки — огонь, прыжок, перезарядка. Огонь можно держать и водить пальцем — прицел поворачивается.':'WASD — бег, мышь — обзор, ЛКМ — огонь, пробел — прыжок, R — перезарядка, Tab — счёт, Esc — пауза.'}</small>${phoneUI()?'<button type="button" class="btn kwb" data-mdbg="1" style="width:100%;margin-top:8px">🖱 Проверка мыши</button>':''}${oriBtnHTML()}</div>
   ${shopHTML()}
   ${NET.id?netLobbyHTML()+(NET.host?'':'<div hidden>')+'<div class="sec"><h3>Настройки раунда</h3>':'<div class="sec"><h3>Игра с ботами</h3>'}
-    <span class="lbl">Режим</span><div class="seg three"><button type="button" data-sho="mode:ffa" class="${o.mode==='ffa'?'on':''}">Каждый сам за себя</button><button type="button" data-sho="mode:tdm" class="${o.mode==='tdm'?'on':''}">Командный бой</button><button type="button" data-sho="mode:bomb" class="${o.mode==='bomb'?'on':''}">Закладка помидора</button></div>
-    ${o.mode!=='ffa'?`<span class="lbl">Ваша команда</span><div class="seg three">${[['auto','Любая'],['r','Т'],['b','Спецназ (КТ)']].map(([k,n])=>`<button type="button" data-sho="team:${k}" class="${(o.team||'auto')===k?'on':''}">${n}</button>`).join('')}</div>`:''}
+    <span class="lbl">Режим</span><div class="seg three"><button type="button" data-sho="mode:ffa" class="${o.mode==='ffa'?'on':''}">Каждый сам за себя</button><button type="button" data-sho="mode:tdm" class="${o.mode==='tdm'?'on':''}">Командный бой</button><button type="button" data-sho="mode:bomb" class="${o.mode==='bomb'?'on':''}">Закладка бомбы</button></div>
+    ${o.mode!=='ffa'?`<span class="lbl">Ваша команда</span><div class="seg three">${[['auto','Любая'],['r','Террористы (Т)'],['b','Спецназ (КТ)']].map(([k,n])=>`<button type="button" data-sho="team:${k}" class="${(o.team||'auto')===k?'on':''}">${n}</button>`).join('')}</div>`:''}
     <span class="lbl">Карта</span><div class="seg three">${Object.entries(MAP_NAMES).map(([k,n])=>`<button type="button" data-sho="map:${k}" class="${(o.map||'arena')===k?'on':''}">${n}</button>`).join('')}</div>
     <span class="lbl">Ботов</span><div class="seg">${[3,5,7].map(n=>`<button type="button" data-sho="bots:${n}" class="${o.bots===n?'on':''}">${n}</button>`).join('')}</div>
     <span class="lbl">Сложность ботов</span><div class="seg">${[[.35,'Лёгкие'],[.6,'Средние'],[.85,'Сильные']].map(([v,l])=>`<button type="button" data-sho="skill:${v}" class="${o.skill===v?'on':''}">${l}</button>`).join('')}</div>
     ${NET.id?'':'<button type="button" class="btn" data-sho="go" style="width:100%;margin-top:6px">▶ Играть</button>'}
-    <p class="mute sm" style="margin-top:8px">${o.mode==='bomb'?'Т закладывают помидор на точку A или B, спецназ мешает и обезвреживает (держать E или кнопку ✂). Раунды без возрождения, деньги за раунд и -, закупка — первые 15 секунд. До 7 побед.':o.mode==='tdm'?'Т против спецназа, до 40 - команды или 5 минут.':'Все против всех, до 20 - или 4 минуты.'}${NET.id?' Боты занимают свободные места.':''}</p></div>${NET.id&&!NET.host?'</div>':''}
+    <p class="mute sm" style="margin-top:8px">${o.mode==='bomb'?'Террористы закладывают бомбу на точку A или B, спецназ мешает и обезвреживает (держать E или кнопку ✂). Раунды без возрождения, деньги за раунд и убийства, закупка — первые 15 секунд. До 7 побед.':o.mode==='tdm'?'Террористы против спецназа, до 40 убийств команды или 5 минут.':'Все против всех, до 20 убийств или 4 минуты.'}${NET.id?' Боты занимают свободные места.':''}</p></div>${NET.id&&!NET.host?'</div>':''}
   ${NET.id?'':netMenuHTML()}`}
 function shOpt(k){const [a,v]=k.split(':');if(a==='go'){shStart();return}const o=SHS.opt;o[a]=a==='mode'||a==='map'||a==='team'?v:Number(v);LS.set('shOpt',o);if(NET.host&&NET.id)api.lobby.set(NET.id,{mode:o.mode,bots:o.bots,skill:o.skill}).catch(()=>{});
   if(a==='team'&&NET.id&&!NET.host)api.lobby.join(NET.id,{n:nm(S.me),t:'r',at:Date.now(),sk:shSkin(),cs:shSkin()===99?customSkin():null,ws:myWS(),tm:v}).catch(()=>{});dropHTML='';renderDrop()}
@@ -4268,7 +4271,7 @@ function shLoop(now){if(!SHS.on)return;SHS.raf=requestAnimationFrame(shLoop);con
   if(!SHS.paused)for(const p of G.players)p.flash=Math.max(0,(p.flash||0)-dt);
   let cam;if(me.alive){const sc=!!(me.inp.scope&&(WPN[me.cur]||{}).scope);cam={eye:[me.x,me.y+LS3.EYE,me.z],yaw:me.yaw,pitch:me.pitch,fov:sc?.4:1.2,scoped:sc};$('#shScope').hidden=!sc}else $('#shScope').hidden=true;if(!me.alive){const k=G.players.find(p=>p.name===(G.feed[0]&&G.feed[0].k))||me;cam={eye:[me.x,me.y+4,me.z+0.01],yaw:me.yaw,pitch:-0.9,free:true};if(k!==me&&k.alive){const dx=k.x-me.x,dz=k.z-me.z;cam.yaw=Math.atan2(dx,-dz);cam.pitch=Math.atan2(k.y+1-me.y-4,Math.hypot(dx,dz))}}
   LSR.draw(G,me,cam);shHUD();if(G.over&&$('#shEnd').hidden)shEnd()}
-/* звук Лео Страйка: выстрелы, шаги, помидор — синтез на лету, громкость и сторона зависят от расстояния */
+/* звук Лео Страйка: выстрелы, шаги, бомба — синтез на лету, громкость и сторона зависят от расстояния */
 var SHSND={nb:null};
 function shNoise(ac){if(SHSND.nb&&SHSND.nb.sampleRate===ac.sampleRate)return SHSND.nb;const n=Math.floor(ac.sampleRate*1.6),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return SHSND.nb=b}
 function shPlay(ev){try{if(SET.snd===false)return;const me=SHS.me;if(!me)return;const ac=tctx(),t=ac.currentTime;
@@ -4308,12 +4311,12 @@ function shHUD(){const G=SHS.G,me=SHS.me;try{shMini()}catch(e){}{const m='$'+(me
   if(bomb){$('#shTime').textContent=B&&B.st==='planted'?'💣 '+fmt(B.t):G.phase==='buy'?'закупка '+fmt(G.pt):fmt(G.rt);
     $('#shScore').innerHTML=`${TN('r')} <b>${G.rw.r}</b> : <b>${G.rw.b}</b> ${TN('b')} <small>раунд ${G.round} · до ${G.goal}</small>`;
     if(G.phase==='post'&&G.msg){big=true;rh=`<span class="${G.msg.w==='r'?'tr':'ct'}">Победа: ${TEAM_NAME[G.msg.w]}</span><small>${esc(G.msg.why)}</small>`}
-    else if(G.phase==='buy')rh=`${me.team?TN(me.team)+' · ':''}Закупка: ${fmt(G.pt)} <small>${G.pt>LS3.BOMB.buy-LS3.BOMB.freeze?'Подготовка…':touchUI()?'🛒 — магазин':'B — магазин'}${me.team==='r'?' · заложите помидор на A или B':' · не дайте заложить помидор'}</small>`;
-    else if(B&&B.st==='planted')rh=`<span class="red">💣 Помидор на ${LS3.MAP.sites[B.site].n}: ${fmt(B.t)}</span>${me.team==='b'?'<small>Подойдите к помидоре и держите '+(touchUI()?'✂':'E')+'</small>':''}`;
-    else if(B&&B.by===me.id&&me.alive){const si=LS3.MAP.sites.findIndex(s2=>Math.hypot(me.x-s2.x,me.z-s2.z)<s2.r);rh=si>=0?`💣 Точка ${LS3.MAP.sites[si].n}: держите ${touchUI()?'💣':'E'}, стоя на месте`:`💣 Помидор у вас — несите на точку A или B`}
-    else if(B&&B.st==='dropped'&&me.team==='r')rh='Помидор упала — подберите её';}
+    else if(G.phase==='buy')rh=`${me.team?TN(me.team)+' · ':''}Закупка: ${fmt(G.pt)} <small>${G.pt>LS3.BOMB.buy-LS3.BOMB.freeze?'Подготовка…':touchUI()?'🛒 — магазин':'B — магазин'}${me.team==='r'?' · заложите бомбу на A или B':' · не дайте заложить бомбу'}</small>`;
+    else if(B&&B.st==='planted')rh=`<span class="red">💣 Бомба на ${LS3.MAP.sites[B.site].n}: ${fmt(B.t)}</span>${me.team==='b'?'<small>Подойдите к бомбе и держите '+(touchUI()?'✂':'E')+'</small>':''}`;
+    else if(B&&B.by===me.id&&me.alive){const si=LS3.MAP.sites.findIndex(s2=>Math.hypot(me.x-s2.x,me.z-s2.z)<s2.r);rh=si>=0?`💣 Точка ${LS3.MAP.sites[si].n}: держите ${touchUI()?'💣':'E'}, стоя на месте`:`💣 Бомба у вас — несите на точку A или B`}
+    else if(B&&B.st==='dropped'&&me.team==='r')rh='Бомба упала — подберите её';}
   else{const left=Math.max(0,G.time-G.t);$('#shTime').textContent=fmt(left);
-    $('#shScore').innerHTML=G.mode==='tdm'?`${TN('r')} <b>${G.score.r}</b> : <b>${G.score.b}</b> ${TN('b')} <small>до ${G.goal}</small>`:`<b>${me.kills}</b> - <small>лидер ${Math.max(...G.players.map(p=>p.kills))} / ${G.goal}</small>`}
+    $('#shScore').innerHTML=G.mode==='tdm'?`${TN('r')} <b>${G.score.r}</b> : <b>${G.score.b}</b> ${TN('b')} <small>до ${G.goal}</small>`:`<b>${me.kills}</b> убийств <small>лидер ${Math.max(...G.players.map(p=>p.kills))} / ${G.goal}</small>`}
   {const r=$('#shRound');if(r.innerHTML!==rh)r.innerHTML=rh;r.hidden=!rh;r.classList.toggle('big',big)}
   {const u=$('.shuse');if(u){let need=false,ic='💣';if(bomb&&me.alive&&B&&G.phase==='live'){if(me.team==='r'&&B.by===me.id&&LS3.MAP.sites.some(s2=>Math.hypot(me.x-s2.x,me.z-s2.z)<s2.r))need=true;if(me.team==='b'&&B.st==='planted'&&Math.hypot(me.x-B.x,me.z-B.z)<2.2){need=true;ic='✂'}}
     if(u.hidden===need)u.hidden=!need;if(u.textContent!==ic)u.textContent=ic}}
@@ -4323,13 +4326,13 @@ function shHUD(){const G=SHS.G,me=SHS.me;try{shMini()}catch(e){}{const m='$'+(me
   $('#shDead').hidden=me.alive||G.over||(bomb&&G.phase==='post');if(!me.alive)$('#shDead').textContent=bomb?'Вы погибли — ждите следующего раунда':'Вас убили · возрождение через '+Math.ceil(me.rt)+' с';
   $('#shBoard').hidden=!(SHS.keys.Tab||SHS.tBoard);if(!$('#shBoard').hidden)$('#shBoard').innerHTML=shBoardHTML()}
 function shBoardHTML(){const G=SHS.G,row=p=>`<tr class="${p===SHS.me?'me':''}"><td><i style="background:rgb(${p.col.map(v=>v*255|0)})"></i>${esc(p.name)}${G.bomb&&G.bomb.by===p.id&&SHS.me.team==='r'?' 💣':''}${G.mode==='bomb'&&!p.alive?' ✝':''}</td><td>${p.kills}</td><td>${p.deaths}</td><td>$${p.money|0}</td></tr>`,srt=a=>[...a].sort((x,y)=>y.kills-x.kills||x.deaths-y.deaths);
-  if(G.mode==='ffa')return `<table><tr><th>Игрок</th><th>-</th><th>Смертей</th><th>Деньги</th></tr>${srt(G.players).map(row).join('')}</table>`;
-  return `<table><tr><th>Игрок</th><th>-</th><th>Смертей</th><th>Деньги</th></tr>${['r','b'].map(t=>`<tr><td colspan="4" class="tm ${t}">${TEAM_NAME[t]} · ${G.mode==='bomb'?G.rw[t]+' побед':G.score[t]+' -'}</td></tr>`+srt(G.players.filter(p=>p.team===t)).map(row).join('')).join('')}</table>`}
+  if(G.mode==='ffa')return `<table><tr><th>Игрок</th><th>Убийств</th><th>Смертей</th><th>Деньги</th></tr>${srt(G.players).map(row).join('')}</table>`;
+  return `<table><tr><th>Игрок</th><th>Убийств</th><th>Смертей</th><th>Деньги</th></tr>${['r','b'].map(t=>`<tr><td colspan="4" class="tm ${t}">${TEAM_NAME[t]} · ${G.mode==='bomb'?G.rw[t]+' побед':G.score[t]+' убийств'}</td></tr>`+srt(G.players.filter(p=>p.team===t)).map(row).join('')).join('')}</table>`}
 function shEnd(){const G=SHS.G,me=SHS.me;let t;if(G.mode!=='ffa')t=G.winner==='draw'?'Ничья':(G.winner===me.team?'Ваша команда победила! 🏆':'Ваша команда проиграла')+` (${TEAM_NAME[G.winner]}${G.mode==='bomb'?' · '+G.rw.r+':'+G.rw.b:''})`;else t=G.winner===me.id?'Вы победили! 🏆':G.winner==='draw'?'Ничья':'Победил '+(G.players.find(p=>p.id===G.winner)||{}).name;
   const e=$('#shEnd');e.innerHTML=`<b>${esc(t)}</b>${shBoardHTML()}<p class="mute sm">${SHS.net?'Победителям в раунде с людьми — +50 койнов.':'Койны дают за победы в сетевой игре.'}</p><div class="dbtn">${SHS.net?'':'<button type="button" class="btn" data-sha="again">Ещё раз</button>'}<button type="button" class="btn ${SHS.net?'':'kwb'}" data-sha="exit">${SHS.net?'В лобби':'Выйти'}</button></div>`;e.hidden=false;
   try{document.exitPointerLock&&document.exitPointerLock()}catch(x){}}
 function shShop(){const me=SHS.me,s=$('#shShop');if(!me||!s)return;if(!s.hidden){s.hidden=true;return}if(!me.alive){toast('Покупать можно, пока вы живы');return}if(!LS3.canBuy(SHS.G)){toast('Закупка — только в первые 15 секунд раунда');return}
-  s.innerHTML=`<div class="shsh"><b>🛒 Закупка · $${me.money|0}</b><button type="button" class="gjb" data-shopx="1">✕</button></div><div class="shgrid">${WORDER.filter(k=>k!=='knife').map(k=>{const W=WPN[k],own=me.wp&&me.wp[k]&&k!=='zeus';return `<button type="button" class="shw${own?' own':''}${!own&&me.money<W.price?' poor':''}" data-wbuy="${k}"><b>${esc(W.n)}</b><small>${own?'есть':W.price?'$'+W.price+(me.money<W.price?' · не хватает $'+(W.price-me.money):''):'бесплатно'}</small><i>${W.k==='shotgun'?'дробовик':W.slot===0?'основное':W.slot===1?'пистолет':'шокер'} · урон ${W.dmg}${W.pel?'×'+W.pel:''}</i></button>`}).join('')}</div><p class="mute sm" style="margin:6px 0 0">${SHS.G.mode==='bomb'?'Раунд: победа +$3250, поражение +$1400 и больше, - +$300 (дробовик $900, нож $1500). Инструменты сохраняется, если вы выжили.':'За - $300, ножом $1500. После смерти у вас будет не меньше $2000. Деньги — только на этот матч.'}${touchUI()?'':' B — закупка, 1–4 и колесо — инструменты, ПКМ — прицел AWM.'}</p>`;s.hidden=false;try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}}
+  s.innerHTML=`<div class="shsh"><b>🛒 Закупка · $${me.money|0}</b><button type="button" class="gjb" data-shopx="1">✕</button></div><div class="shgrid">${WORDER.filter(k=>k!=='knife').map(k=>{const W=WPN[k],own=me.wp&&me.wp[k]&&k!=='zeus';return `<button type="button" class="shw${own?' own':''}${!own&&me.money<W.price?' poor':''}" data-wbuy="${k}"><b>${esc(W.n)}</b><small>${own?'есть':W.price?'$'+W.price+(me.money<W.price?' · не хватает $'+(W.price-me.money):''):'бесплатно'}</small><i>${W.k==='shotgun'?'дробовик':W.slot===0?'основное':W.slot===1?'пистолет':'шокер'} · урон ${W.dmg}${W.pel?'×'+W.pel:''}</i></button>`}).join('')}</div><p class="mute sm" style="margin:6px 0 0">${SHS.G.mode==='bomb'?'Раунд: победа +$3250, поражение +$1400 и больше, убийство +$300 (дробовик $900, нож $1500). Оружие сохраняется, если вы выжили.':'За убийство $300, ножом $1500. После смерти у вас будет не меньше $2000. Деньги — только на этот матч.'}${touchUI()?'':' B — закупка, 1–4 и колесо — оружие, ПКМ — прицел AWM.'}</p>`;s.hidden=false;try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}}
 function shBuy(id){const me=SHS.me;if(SHS.net==='client'){const H=NET.hostCh;if(H&&H.r&&H.r.readyState==='open')H.r.send(JSON.stringify({buy:id}));$('#shShop').hidden=true;return}
   if(LS3.buy(SHS.G,me,id)){shBeep(900,.05,.04);$('#shShop').hidden=true}else toast(me.wp[id]&&id!=='zeus'?'Уже есть':'Не хватает денег')}
 /* расположение кнопок: перетаскиваем и запоминаем */
@@ -4600,7 +4603,7 @@ function netLobbyHTML(){const L=NET.lob;if(!L)return '<div class="sec"><p class=
   const pl=Object.entries(L.players||{});const st=u=>u===L.host?'хост':NET.host?(NET.peers[u]&&NET.peers[u].ok?'🟢 на связи':'🟡 соединяемся…'):u===S.me?(NET.hostCh&&NET.hostCh.ok?'🟢 на связи':'🟡 соединяемся…'):'';
   const ready=NET.host?Object.values(NET.peers).filter(p=>p.ok).length:0;
   return `<div class="sec shlob"><h3>Лобби · ${esc(L.hname||'')}</h3><div class="shcode">Код: <b>${esc(L.code)}</b></div>
-    <p class="mute sm">${MPG[L.game]?esc(MPG[L.game].name)+' · до '+MPG[L.game].max+' игроков, свободные места займут боты':DUOG[L.game]?esc(DUOG[L.game])+' · на двоих':L.game==='durak'?`Дурак · за столом ${Number(L.size)||2} (свободные места займут боты)`:L.game==='bat'?`Батл 1×1 · ставка ${COIN}50 · до 10 - или 3 минуты`:L.game==='gj'?`Дуэль · уровень «${esc(typeof L.lv==='string'&&L.lv.startsWith('cm:')?(L.lvn||'уровень сообщества')+' 🌍':(GJ.LEVELS[Number(L.lv)||0]||{}).name||'')}»`:`${L.mode==='tdm'?'Команды':'Каждый сам за себя'} · ботов до ${L.bots}`} · ${L.state==='play'?'идёт раунд':L.state==='stake'?'вносим ставки…':(L.game==='gj'||L.game==='bat')&&pl.length<2?'ждём соперника':'ждём игроков'}</p>
+    <p class="mute sm">${MPG[L.game]?esc(MPG[L.game].name)+' · до '+MPG[L.game].max+' игроков, свободные места займут боты':DUOG[L.game]?esc(DUOG[L.game])+' · на двоих':L.game==='durak'?`Дурак · за столом ${Number(L.size)||2} (свободные места займут боты)`:L.game==='bat'?`Батл 1×1 · ставка ${COIN}50 · до 10 убийств или 3 минуты`:L.game==='gj'?`Дуэль · уровень «${esc(typeof L.lv==='string'&&L.lv.startsWith('cm:')?(L.lvn||'уровень сообщества')+' 🌍':(GJ.LEVELS[Number(L.lv)||0]||{}).name||'')}»`:`${L.mode==='tdm'?'Команды':'Каждый сам за себя'} · ботов до ${L.bots}`} · ${L.state==='play'?'идёт раунд':L.state==='stake'?'вносим ставки…':(L.game==='gj'||L.game==='bat')&&pl.length<2?'ждём соперника':'ждём игроков'}</p>
     <div class="shpl">${pl.map(([u,p])=>{const sk=L.game==='strike'&&L.mode&&L.mode!=='ffa',tm=(L.tms||{})[u]||(u===S.me?(SHS.opt||{}).team:p.tm)||'auto';return `<div><b>${esc(p.n||'Игрок')}</b><small>${st(u)}</small>${sk&&NET.host?`<button type="button" class="btn kwb" data-shtm="${esc(u)}" style="padding:4px 10px;font-size:12px">${tm==='r'?'Т':tm==='b'?'КТ':'Любая'}</button>`:sk&&tm!=='auto'?`<small>${tm==='r'?'Т':'КТ'}</small>`:''}</div>`}).join('')}</div>
     ${L.game==='strike'?NET.host?`<button type="button" class="btn kwb" data-shaa="1" style="width:100%;margin-top:6px">🎯 Помощь в прицеливании в лобби: ${L.aa===false?'выключена':'разрешена'}</button>`:L.aa===false?'<p class="mute sm">🎯 Хост выключил помощь в прицеливании</p>':'':''}
     ${NET.host?`<button type="button" class="btn" data-shn="start" style="width:100%">${MPG[L.game]?(L.game==='race'?'▶ Начать гонку':'▶ Начать игру'):DUOG[L.game]?'▶ Начать партию':L.game==='durak'?'▶ Раздать карты':L.game==='bat'?'▶ Начать батл':L.game==='gj'?'▶ Начать дуэль':`▶ Начать раунд${ready?` · игроков ${ready+1}`:''}`}</button>
@@ -4617,7 +4620,7 @@ function netMenuHTML(){if(NET.id)return netLobbyHTML();const G=netCur(),gj=G==='
     <div id="shOpen">${open.map(l=>`<button type="button" class="arow" data-shj="${esc(l.id)}"><span class="ai"><b>${esc(DUOG[l.game])} · ${esc(l.hname||'')}</b><small>код ${esc(l.code)}</small></span></button>`).join('')}</div></div>`;
   if(G==='durak')return `<div class="sec"><h3>🌐 Игра по сети</h3><p class="mute sm">Создайте стол и дайте друзьям код, или пригласите их в чат. До 4 игроков, свободные места займут боты.</p><div class="dbtn"><button type="button" class="btn" data-shn="create">Создать стол</button><button type="button" class="btn kwb" data-shn="code">Войти по коду</button></div>
     <div id="shOpen">${open.map(l=>`<button type="button" class="arow" data-shj="${esc(l.id)}"><span class="ai"><b>Стол ${esc(l.hname||'')}</b><small>код ${esc(l.code)} · игроков ${Object.keys(l.players||{}).length} из ${Number(l.size)||2}</small></span></button>`).join('')}</div></div>`;
-  return `<div class="sec"><h3>${bat?'⚔️ Батл 1×1':gj?'⚔️ Дуэль с другом':'Сетевая игра'}</h3><p class="mute sm">${bat?`Дуэль в Лео Страйке на ставку: оба ставят ${COIN}50, победитель забирает ${COIN}100. До 10 - или 3 минуты, без ботов. Лучше всего в одной Wi-Fi сети.`:gj?'Проходите один уровень одновременно, соперник виден призраком. Кто первым дошёл до финиша — забирает +50 койнов. Создайте дуэль и дайте другу код.':'Играйте с друзьями: лучше всего в одной Wi-Fi сети. Создайте лобби и дайте друзьям код — или пригласите их в чат.'}</p>
+  return `<div class="sec"><h3>${bat?'⚔️ Батл 1×1':gj?'⚔️ Дуэль с другом':'Сетевая игра'}</h3><p class="mute sm">${bat?`Дуэль в Лео Страйке на ставку: оба ставят ${COIN}50, победитель забирает ${COIN}100. До 10 убийств или 3 минуты, без ботов. Лучше всего в одной Wi-Fi сети.`:gj?'Проходите один уровень одновременно, соперник виден призраком. Кто первым дошёл до финиша — забирает +50 койнов. Создайте дуэль и дайте другу код.':'Играйте с друзьями: лучше всего в одной Wi-Fi сети. Создайте лобби и дайте друзьям код — или пригласите их в чат.'}</p>
     <div class="dbtn" style="justify-content:stretch"><button type="button" class="btn" data-shn="create">${bat?'Создать батл':gj?'Создать дуэль':'Создать лобби'}</button><button type="button" class="btn kwb" data-shn="code">Войти по коду</button></div>
     <div id="shOpen">${open.map(l=>`<button type="button" class="arow" data-shj="${esc(l.id)}"><span class="ai"><b>${esc(l.hname||'Лобби')} · код ${esc(l.code)}</b><small>${l.game==='bat'?'батл 1×1 · ставка 50':l.game==='gj'?`дуэль · «${esc(typeof l.lv==='string'&&l.lv.startsWith('cm:')?(l.lvn||'уровень сообщества')+' 🌍':(GJ.LEVELS[Number(l.lv)||0]||{}).name||'')}»`:`${Object.keys(l.players||{}).length} игр. · ${l.mode==='tdm'?'команды':'каждый сам за себя'}`}</small></span></button>`).join('')}</div></div>`}
 async function netListOpen(){if(!netOn())return;try{NET.open=(await api.lobby.open()).filter(l=>Date.now()-(l.at||0)<3*3600e3).sort((a,b)=>b.at-a.at).slice(0,8)}catch(e){NET.open=[]}if(netScreen()&&!NET.id&&!GJS.on&&!SHS.on){dropHTML='';renderDrop()}}
@@ -5975,10 +5978,10 @@ function gaBadge(){if(adminUI())return '';const t=gaUntil();return t>Date.now()?
 function renderGamesLock(el){const coins=Math.floor(Number(W.d&&W.d.coins)||0);
   const h=`<div class="sec" style="text-align:center"><div style="font-size:46px">🔒</div><h3 style="margin:6px 0">Игры закрыты</h3><p class="mute sm">Лео Крафт, Лео Страйк и Geometry Jump откроются после покупки доступа. Лео дроп, кликер и батлы работают без него.</p></div>
   <div class="sec"><h3>За койны · у вас ${COIN}${coins}</h3>${GA_PLANS.map(([k,n,,pr])=>`<button type="button" class="arow" data-ga="buy:${k}"${coins<pr?' style="opacity:.55"':''}><span class="ai"><b>${n}</b><small>${coins<pr?'не хватает '+(pr-coins)+' койнов':'нажмите, чтобы купить'}</small></span><b style="white-space:nowrap">${COIN}${pr}</b></button>`).join('')}</div>
-  ${payBlocked()?'':`<div class="sec"><h3>За баксы</h3><button type="button" class="btn" data-ga="donate" style="width:100%">💳 Купить доступ или койны</button><p class="mute sm" style="margin-top:6px">Доступ также может выдать администратор.</p></div>`}`;
+  ${payBlocked()?'':`<div class="sec"><h3>За реальные деньги</h3><button type="button" class="btn" data-ga="donate" style="width:100%">💳 Купить доступ или койны</button><p class="mute sm" style="margin-top:6px">Доступ также может выдать администратор.</p></div>`}`;
   if(h!==dropHTML)el.innerHTML=dropHTML=h}
 async function gaAct(k){const [a,v]=k.split(':');
-  if(a==='donate'){coinShop();return}if(a==='donate_old'){sheet(`<h3 class="gsh2">💳 Покупка за баксы</h3><p class="mute sm">Оплата картой скоро появится. Пока доступ можно купить за койны или попросить у администратора.</p>${GA_PLANS.map(([k2,n])=>SRW('soon','🎮',n,'оплата скоро будет доступна')).join('')}${S.adm&&S.adm.owner&&S.adm.owner!==S.me?SRW('owner','✉️','Написать администратору',''):''}`,async x=>{if(x==='owner'){sheetClose();setTab('chats');openDM(S.adm.owner)}else toast('Оплата появится позже')});return}
+  if(a==='donate'){coinShop();return}if(a==='donate_old'){sheet(`<h3 class="gsh2">💳 Покупка за деньги</h3><p class="mute sm">Оплата картой скоро появится. Пока доступ можно купить за койны или попросить у администратора.</p>${GA_PLANS.map(([k2,n])=>SRW('soon','🎮',n,'оплата скоро будет доступна')).join('')}${S.adm&&S.adm.owner&&S.adm.owner!==S.me?SRW('owner','✉️','Написать администратору',''):''}`,async x=>{if(x==='owner'){sheetClose();setTab('chats');openDM(S.adm.owner)}else toast('Оплата появится позже')});return}
   if(a!=='buy')return;const pl=GA_PLANS.find(x=>x[0]===v);if(!pl||!W.d)return;const [,n,dur,pr]=pl,coins=Number(W.d.coins)||0;
   if(coins<pr){toast('Не хватает '+Math.ceil(pr-coins)+' койнов');return}
   if(!await ask({title:'Открыть игры '+n.toLowerCase()+'?',text:`Спишем ${pr} койнов.${gaUntil()>Date.now()&&dur?' Время добавится к текущему доступу.':''}`,ok:'Купить'}))return;
@@ -6167,7 +6170,7 @@ function shEquip(id){const e=shEq(),[t,v]=id.split(':');if(t==='sk'){LS.set('shS
 /* экран «Магазин и скины» внутри Лео Страйка */
 var SHOPT=LS.get('shopTab','sk');
 function shopHTML(){const tab=SHOPT,coins=Math.floor(Number(W.d&&W.d.coins)||0),e=shEq();
-  const tabs=[['sk','Персонажи'],['ws','Инструменты'],['kn','Ножи'],['my','Мои']];
+  const tabs=[['sk','Персонажи'],['ws','Оружие'],['kn','Ножи'],['my','Мои']];
   const card=id=>{const own=id==='sk:0'||hasItem(id),pr=shopPrice(id),[t,v]=id.split(':');let on=false;if(t==='sk')on=String(shSkin())===(v==='custom'?'99':v);else if(t==='ws'){const [w,k]=v.split('_');on=e.ws[w]===k}else if(t==='kn')on=e.kn===v;
     return `<div class="shop rar-${shItemRar(id)}${on?' on':''}">${shItemArt(id)}<b>${esc(shItemName(id))}</b>${own?`<button type="button" class="btn${on?'':' kwb'}" data-shq="eq:${id}">${on?'Надето':'Надеть'}</button>`:`<button type="button" class="btn${coins<pr?' kwb':''}" data-shq="buy:${id}">${COIN}${coinFmt(pr)}</button>`}</div>`};
   let list=[];if(tab==='sk')list=['sk:0',...allShop().filter(x=>x.startsWith('sk:')&&x!=='sk:custom')];else if(tab==='ws')list=allShop().filter(x=>x.startsWith('ws:'+(LS.get('shopW','akr'))+'_'));else if(tab==='kn')list=allShop().filter(x=>x.startsWith('kn:'));else list=allShop().filter(hasItem);
@@ -6261,7 +6264,7 @@ var MGAMES={
     for(let q=0;q<8;q++)if([...Array(8)].every((_,i)=>g.b[q+i*8])){lines++;for(let i=0;i<8;i++)clr.add(q+i*8);g.fx=(g.fx||[]).concat({x:L.ox+q*L.c,y:L.oy,w:L.c,h:L.c*8,t:.4})}
     for(const i of clr)g.b[i]=0;if(lines){g.combo++;g.score+=lines*10*lines*Math.max(1,g.combo);mgBeep(980,.1)}else g.combo=0;
     if(g.hand.every(h=>!h))blkDeal(g);if(!g.hand.some(h=>h&&blkAny(g.b,h)))mgOver('Некуда ставить')}},
- /* ---- Лео любит фрукты: режь фрукты свайпом, не задевай помидора ---- */
+ /* ---- Лео любит фрукты: режь фрукты свайпом, не задевай бомбы ---- */
  fruits:{name:'Лео любит фрукты',init(){return {o:[],t:0,score:0,lives:3,trail:[],sp:1.1,parts:[]}},score:g=>'🍉 '+g.score+'  '+'❤'.repeat(Math.max(0,g.lives)),val:g=>g.score,
   step(g,dt){g.t-=dt;const W=MG.w,H=MG.h;if(g.t<=0){g.t=Math.max(.35,g.sp-g.score*.006);const n=mgRi(1,g.score>30?4:2);for(let i=0;i<n;i++){const bomb=Math.random()<Math.min(.22,.06+g.score*.003);g.o.push({x:mgR(W*.15,W*.85),y:H+30,vx:mgR(-90,90),vy:-mgR(H*1.05,H*1.35),r:bomb?26:mgR(24,34),k:bomb?-1:mgRi(0,FRUITS.length-1),rot:0,vr:mgR(-4,4),cut:false})}}
     for(const f of g.o){f.vy+=H*1.1*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.rot+=f.vr*dt}
@@ -6274,7 +6277,7 @@ var MGAMES={
     if(g.trail.length>1){x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(g.trail[0][0],g.trail[0][1]);for(const p of g.trail)x.lineTo(p[0],p[1]);x.stroke()}},
   down(g,px,py){g.trail=[[px,py,performance.now()]];g.cutN=0},
   move(g,px,py,pressed){if(!pressed)return;const L=g.trail[g.trail.length-1];g.trail.push([px,py,performance.now()]);if(!L)return;
-    for(const f of g.o){if(f.cut)continue;const d=distSeg(f.x,f.y,L[0],L[1],px,py);if(d<f.r){f.cut=true;if(f.k<0){g.lives=0;mgBeep(90,.4);for(let i=0;i<30;i++)g.parts.push({x:f.x,y:f.y,vx:mgR(-300,300),vy:mgR(-400,100),t:.8,c:'#f80'});mgOver('Помидор!');return}
+    for(const f of g.o){if(f.cut)continue;const d=distSeg(f.x,f.y,L[0],L[1],px,py);if(d<f.r){f.cut=true;if(f.k<0){g.lives=0;mgBeep(90,.4);for(let i=0;i<30;i++)g.parts.push({x:f.x,y:f.y,vx:mgR(-300,300),vy:mgR(-400,100),t:.8,c:'#f80'});mgOver('Бомба!');return}
       g.cutN=(g.cutN||0)+1;g.score+=g.cutN>=3?2:1;mgBeep(600+g.cutN*80,.04);f.vx*=.3;const F=FRUITS[f.k];for(let i=0;i<10;i++)g.parts.push({x:f.x,y:f.y,vx:mgR(-160,160),vy:mgR(-220,40),t:.6,c:F[1]})}}},
   up(g){g.trail=[]}},
  /* ---- Лео прыгает: прыгай между стенами вверх, уворачивайся от шипов ---- */
@@ -6307,7 +6310,7 @@ function snkOptHTML(){const o=snkOpt();return `<div class="sec"><span class="lbl
 function distSeg(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
 function mgListHTML(id){const G=MGAMES[id];return `<button type="button" class="gback" data-game="">‹ Все игры</button><div class="gjhead"><b>${esc(G.name)}</b><small>${esc(MG_DESC[id]||'')}</small></div>${id==='snake'?snkOptHTML():''}<div class="sec"><p class="mute sm">Рекорд: ${Number(LS.get('mgBest:'+id,0))||0}</p><button type="button" class="btn" data-mgo="${id}" style="width:100%">▶ Играть</button></div>${lbHTML(id)}`}
 var MG_DESC={snake:'Собирайте еду, растите и не врезайтесь в стены и в себя. Свайп или стрелки — поворот.',blocks:'Перетаскивайте фигуры на поле 8×8. Заполненные ряды и столбцы исчезают. Игра заканчивается, когда фигуру некуда поставить.',
-  fruits:'Режьте фрукты свайпом. Пропустили фрукт — минус жизнь, задели помидор — конец игры. Комбо за 3+ фрукта одним взмахом.',jumper:'Нажимайте, чтобы перепрыгивать между стенами. Не попадайтесь на шипы — чем выше, тем быстрее.'};
+  fruits:'Режьте фрукты свайпом. Пропустили фрукт — минус жизнь, задели бомбу — конец игры. Комбо за 3+ фрукта одним взмахом.',jumper:'Нажимайте, чтобы перепрыгивать между стенами. Не попадайтесь на шипы — чем выше, тем быстрее.'};
 /* ---- Лео сёрфит: бег по трём путям — прыгай через шлагбаумы, подныривай под балки, перескакивай на крыши вагонов ---- */
 MG_DESC.surf='Лео бежит по рельсам: свайп влево/вправо — сменить путь, вверх — прыжок, вниз — подкат. Вагоны не перепрыгнуть — обегайте их или забегайте по рампе на крышу. Собирайте монеты, магнит и прыжковые кеды.';
 MGAMES.surf={name:'Лео сёрфит',narrow:true,
@@ -7201,7 +7204,7 @@ var RACE={opt:{tr:0,bots:3},
      const s2=G.t<0?String(n):'Вперёд!';x.strokeText(s2,W/2,H/2);x.fillText(s2,W/2,H/2);x.textBaseline='alphabetic'}}};
 /* ================= ЛЕО ПРЕДАТЕЛЬ ================= */
 var IMP_ROOMS=[
-  {n:'Реактор',r:[100,50,300,280]},{n:'Медпункт',r:[550,420,250,220]},{n:'Столовая',r:[900,100,500,360]},{n:'Мастерская',r:[1600,150,360,280]},
+  {n:'Реактор',r:[100,50,300,280]},{n:'Медпункт',r:[550,420,250,220]},{n:'Столовая',r:[900,100,500,360]},{n:'Оружейная',r:[1600,150,360,280]},
   {n:'Навигация',r:[2150,400,300,300]},{n:'Щиты',r:[1650,800,330,280]},{n:'Связь',r:[1300,1150,300,240]},{n:'Склад',r:[850,900,420,420]},
   {n:'Электрощит',r:[450,800,300,260]},{n:'Двигатели',r:[100,450,320,320]}];
 var IMP_HALLS=[[360,200,580,90],[640,250,90,220],[1360,230,280,90],[1920,330,420,110],[2200,660,90,260],[1940,880,350,90],[1700,1040,90,250],[1560,1200,240,90],
@@ -8090,7 +8093,7 @@ function modHud(k,src,x,y,z){let h=$('#modHud');if(!h){h=document.createElement(
 function modHudClear(k){if(k==null){for(const n in MOD.hud)MOD.hud[n].remove();MOD.hud={};return}const i=MOD.hud[k];if(i){i.remove();delete MOD.hud[k]}}
 
 /* ---------- редактор мода, спрайты, каталог ---------- */
-const MOD_EX={strike:[{n:'Лунная гравитация',code:`// Лео страйк: прыжки как на Луне и деньги за каждое -
+const MOD_EX={strike:[{n:'Лунная гравитация',code:`// Лео страйк: прыжки как на Луне и деньги за каждое убийство
 game.on('start', () => {
   game.setGravity(0.35);
   game.setJump(1.6);
